@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <title>اختبار نافس – نموذج 3</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{--blue:#0b2d5c;--gold:#d6b25e;--bg:#f4f7fc}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:"Tajawal",Arial,sans-serif;background:var(--bg);color:#0b2d5c}
+    header{background:#fff;border-bottom:1px solid #ddd;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+    h1{margin:0;font-size:18px;font-weight:1000}
+    .btn{padding:10px 14px;border-radius:12px;border:1px solid var(--gold);background:#fff7e0;color:#0b2d5c;font-weight:1000;text-decoration:none}
+    .wrap{max-width:1000px;margin:auto;padding:16px}
+    .card{background:#fff;border-radius:16px;border:1px solid #ddd;padding:16px;margin-top:14px}
+    .badge{display:inline-block;margin-bottom:10px;padding:8px 12px;border-radius:999px;background:#eef3fb;font-weight:900}
+    .opts{margin-top:10px;display:grid;gap:10px}
+    .opt{border:1px solid #ccc;border-radius:12px;padding:12px;cursor:pointer}
+    .opt input{margin-left:8px}
+    .result{display:none;margin-top:16px;padding:14px;border-radius:14px;background:#e7f6ed;font-weight:1000}
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>اختبار نافس – نموذج 3</h1>
+  <a class="btn" href="https://aass-2008-wq.github.io/lughti-nafis/">⬅ رجوع للمنصة</a>
+</header>
+
+<main class="wrap">
+
+  <div class="badge" id="who">👤 الطالب: —</div>
+  <div class="badge" id="cls">🏫 الشعبة: —</div>
+
+  <section class="card">
+    <strong>النص القرائي:</strong>
+    <div style="margin-top:10px;line-height:2;font-weight:800">
+      في إحدى القرى الصغيرة، كان هناك طفل يُدعى خالد، اشتهر بين زملائه بحب الاستطلاع
+      وكثرة التساؤل. لم يكن يمر يوم دون أن يسأل عن سبب ظاهرة ما أو كيفية حدوث أمرٍ معين.
+      كان خالد يعتقد أن السؤال هو الطريق الأقصر للوصول إلى المعرفة، ولذلك كان يقضي
+      وقتًا طويلًا في مكتبة المدرسة، يقرأ الكتب العلمية والقصص التاريخية.
+
+      <br><br>
+      ومع مرور الوقت، لاحظ معلموه تطورًا ملحوظًا في تفكيره وقدرته على التحليل والاستنتاج.
+      لم يعد يكتفي بالحفظ فقط، بل أصبح يربط المعلومات ببعضها ويستنتج النتائج بنفسه.
+      وفي أحد الأيام، طُلب من الطلاب إعداد مشروع بسيط عن البيئة، فاختار خالد موضوع
+      “المحافظة على المياه”، وقدم عرضًا مميزًا نال إعجاب الجميع.
+
+      <br><br>
+      أدرك خالد حينها أن حب المعرفة والاجتهاد في البحث هما السبيل الحقيقي للتميز،
+      وأن القراءة والتفكير الناقد يساعدان الإنسان على فهم العالم من حوله واتخاذ
+      قرارات صحيحة تخدمه وتخدم مجتمعه.
+    </div>
+    <div style="margin-top:10px;color:#555;font-weight:900">
+      اقرأ النص جيدًا ثم أجب عن الأسئلة التالية:
+    </div>
+  </section>
+
+  <section class="card q" data-ans="1">
+    <strong>1) ما الصفة التي اشتهر بها خالد؟</strong>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="q1">الكسل</label>
+      <label class="opt"><input type="radio" name="q1">حب الاستطلاع</label>
+      <label class="opt"><input type="radio" name="q1">الخجل</label>
+      <label class="opt"><input type="radio" name="q1">التسرع</label>
+    </div>
+  </section>
+
+  <section class="card q" data-ans="2">
+    <strong>2) ماذا كان يفعل خالد في مكتبة المدرسة؟</strong>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="q2">يلعب مع أصدقائه</label>
+      <label class="opt"><input type="radio" name="q2">ينام</label>
+      <label class="opt"><input type="radio" name="q2">يقرأ الكتب</label>
+      <label class="opt"><input type="radio" name="q2">يشاهد التلفاز</label>
+    </div>
+  </section>
+
+  <section class="card q" data-ans="1">
+    <strong>3) ماذا لاحظ المعلمون على خالد مع مرور الوقت؟</strong>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="q3">ضعف مستواه</label>
+      <label class="opt"><input type="radio" name="q3">تطور تفكيره وقدرته على التحليل</label>
+      <label class="opt"><input type="radio" name="q3">كثرة غيابه</label>
+      <label class="opt"><input type="radio" name="q3">قلة اهتمامه بالدراسة</label>
+    </div>
+  </section>
+
+  <section class="card q" data-ans="0">
+    <strong>4) ما الموضوع الذي اختاره خالد لمشروعه؟</strong>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="q4">المحافظة على المياه</label>
+      <label class="opt"><input type="radio" name="q4">الرياضة</label>
+      <label class="opt"><input type="radio" name="q4">التقنية</label>
+      <label class="opt"><input type="radio" name="q4">السفر</label>
+    </div>
+  </section>
+
+  <section class="card q" data-ans="3">
+    <strong>5) ماذا نستنتج من نهاية النص؟</strong>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="q5">النجاح يأتي بالحظ</label>
+      <label class="opt"><input type="radio" name="q5">الأسئلة غير مهمة</label>
+      <label class="opt"><input type="radio" name="q5">القراءة مضيعة للوقت</label>
+      <label class="opt"><input type="radio" name="q5">الاجتهاد وحب المعرفة طريق التميز</label>
+    </div>
+  </section>
+
+  <a class="btn" href="#" onclick="check()">إرسال الإجابات</a>
+  <div class="result" id="res"></div>
+
+</main>
+
+<script>
+function check(){
+  let score=0;
+  document.querySelectorAll(".q").forEach(q=>{
+    const ans=q.dataset.ans;
+    const radios=q.querySelectorAll("input");
+    radios.forEach((r,i)=>{ if(r.checked && i==ans) score++; });
+  });
+  const r=document.getElementById("res");
+  r.style.display="block";
+  r.textContent="نتيجتك: "+score+" من 5";
+}
+</script>
+
+</body>
+</html>
