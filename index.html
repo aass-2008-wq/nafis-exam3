@@ -1,132 +1,451 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <title>اختبار نافس – نموذج 3</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;600;800&display=swap" rel="stylesheet">
-
-  <style>
-    :root{--blue:#0b2d5c;--gold:#d6b25e;--bg:#f4f7fc}
-    *{box-sizing:border-box}
-    body{margin:0;font-family:"Tajawal",Arial,sans-serif;background:var(--bg);color:#0b2d5c}
-    header{background:#fff;border-bottom:1px solid #ddd;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
-    h1{margin:0;font-size:18px;font-weight:1000}
-    .btn{padding:10px 14px;border-radius:12px;border:1px solid var(--gold);background:#fff7e0;color:#0b2d5c;font-weight:1000;text-decoration:none}
-    .wrap{max-width:1000px;margin:auto;padding:16px}
-    .card{background:#fff;border-radius:16px;border:1px solid #ddd;padding:16px;margin-top:14px}
-    .badge{display:inline-block;margin-bottom:10px;padding:8px 12px;border-radius:999px;background:#eef3fb;font-weight:900}
-    .opts{margin-top:10px;display:grid;gap:10px}
-    .opt{border:1px solid #ccc;border-radius:12px;padding:12px;cursor:pointer}
-    .opt input{margin-left:8px}
-    .result{display:none;margin-top:16px;padding:14px;border-radius:14px;background:#e7f6ed;font-weight:1000}
-  </style>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>اختبار 3 – اختبارات نافس للصف السادس</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+            background: #f4f6fb;
+            margin: 0;
+            padding: 0;
+        }
+        .page {
+            max-width: 900px;
+            margin: 20px auto 40px;
+            background: #ffffff;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+            padding: 24px 20px 28px;
+        }
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+        header .titles {
+            flex: 1;
+            text-align: center;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 1.35rem;
+            color: #0f172a;
+        }
+        header p {
+            margin: 2px 0 0;
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+        .logo {
+            width: 52px;
+            height: 52px;
+            object-fit: contain;
+        }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin: 4px 0 14px;
+            padding: 6px 10px;
+            background: #eef2ff;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            color: #4f46e5;
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: #f3f4f6;
+            color: #374151;
+            text-decoration: none;
+            font-size: 0.8rem;
+            margin-bottom: 12px;
+        }
+        .back-link span {
+            font-size: 1.1rem;
+        }
+        .student-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 0.9rem;
+            color: #111827;
+            margin-bottom: 10px;
+        }
+        .student-info div {
+            padding: 6px 10px;
+            background: #f9fafb;
+            border-radius: 999px;
+        }
+        .skill-badge {
+            display: inline-flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 6px 0 16px;
+            font-size: 0.8rem;
+            color: #4b5563;
+        }
+        .chip {
+            padding: 4px 8px;
+            border-radius: 999px;
+            background: #eef2ff;
+        }
+        .reading-box {
+            background: #f9fafb;
+            border-radius: 12px;
+            padding: 14px 14px 12px;
+            margin-bottom: 16px;
+            border: 1px solid #e5e7eb;
+            font-size: 0.95rem;
+            line-height: 1.8;
+            color: #111827;
+        }
+        .reading-box h3 {
+            margin: 0 0 6px;
+            font-size: 0.95rem;
+            color: #0f172a;
+        }
+        .questions-title {
+            margin: 0 0 10px;
+            font-size: 0.95rem;
+            color: #0f172a;
+        }
+        .question {
+            border-radius: 10px;
+            border: 1px solid #e5e7eb;
+            padding: 10px 10px 6px;
+            margin-bottom: 8px;
+            background: #ffffff;
+        }
+        .question h4 {
+            margin: 0 0 6px;
+            font-size: 0.9rem;
+            color: #111827;
+        }
+        .options label {
+            display: block;
+            font-size: 0.85rem;
+            color: #374151;
+            margin-bottom: 4px;
+            cursor: pointer;
+        }
+        .options input {
+            margin-left: 4px;
+        }
+        .buttons {
+            margin-top: 14px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .btn {
+            border: none;
+            border-radius: 999px;
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-primary {
+            background: #2563eb;
+            color: #ffffff;
+        }
+        .btn-secondary {
+            background: #f3f4f6;
+            color: #111827;
+        }
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: default;
+        }
+        .result-box {
+            margin-top: 10px;
+            padding: 8px 10px;
+            border-radius: 10px;
+            background: #ecfdf5;
+            color: #065f46;
+            font-size: 0.9rem;
+            display: none;
+        }
+        footer {
+            margin-top: 22px;
+            padding-top: 12px;
+            border-top: 1px dashed #e5e7eb;
+            font-size: 0.8rem;
+            color: #6b7280;
+            text-align: center;
+        }
+        footer strong {
+            color: #111827;
+        }
+        @media (max-width: 600px) {
+            .page {
+                margin: 12px;
+                padding: 18px 14px 22px;
+            }
+            header h1 {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
 </head>
-
 <body>
 
-<header>
-  <h1>اختبار نافس – نموذج 3</h1>
-  <a class="btn" href="https://aass-2008-wq.github.io/lughti-nafis/">⬅ رجوع للمنصة</a>
-</header>
+<div class="page">
+    <header>
+        <img src="https://i.postimg.cc/8kr7QHjG/O-U-O-U-U-O-U-U-3.png" class="logo" alt="شعار المدرسة">
+        <div class="titles">
+            <h1>اختبار 3 – مشروع نافس للصف السادس</h1>
+            <p>نص قرائي عن حب الاستطلاع وحب المعرفة + أسئلة فهم واستنتاج</p>
+        </div>
+        <img src="https://i.postimg.cc/Z5wPQcM3/IMG-0006.jpg" class="logo" alt="شعار نافس">
+    </header>
 
-<main class="wrap">
+    <a href="https://aass-2008-wq.github.io/lughti-nafis/" class="back-link">
+        <span>↩</span> رجوع إلى منصة لغتي – مشروع نافس
+    </a>
 
-  <div class="badge" id="who">👤 الطالب: —</div>
-  <div class="badge" id="cls">🏫 الشعبة: —</div>
+    <div class="badge">📘 نموذج 3 – اقرأ قصة «خالد وحب المعرفة» ثم أجب عن الأسئلة</div>
 
-  <section class="card">
-    <strong>النص القرائي:</strong>
-    <div style="margin-top:10px;line-height:2;font-weight:800">
-      في إحدى القرى الصغيرة، كان هناك طفل يُدعى خالد، اشتهر بين زملائه بحب الاستطلاع
-      وكثرة التساؤل. لم يكن يمر يوم دون أن يسأل عن سبب ظاهرة ما أو كيفية حدوث أمرٍ معين.
-      كان خالد يعتقد أن السؤال هو الطريق الأقصر للوصول إلى المعرفة، ولذلك كان يقضي
-      وقتًا طويلًا في مكتبة المدرسة، يقرأ الكتب العلمية والقصص التاريخية.
-
-      <br><br>
-      ومع مرور الوقت، لاحظ معلموه تطورًا ملحوظًا في تفكيره وقدرته على التحليل والاستنتاج.
-      لم يعد يكتفي بالحفظ فقط، بل أصبح يربط المعلومات ببعضها ويستنتج النتائج بنفسه.
-      وفي أحد الأيام، طُلب من الطلاب إعداد مشروع بسيط عن البيئة، فاختار خالد موضوع
-      “المحافظة على المياه”، وقدم عرضًا مميزًا نال إعجاب الجميع.
-
-      <br><br>
-      أدرك خالد حينها أن حب المعرفة والاجتهاد في البحث هما السبيل الحقيقي للتميز،
-      وأن القراءة والتفكير الناقد يساعدان الإنسان على فهم العالم من حوله واتخاذ
-      قرارات صحيحة تخدمه وتخدم مجتمعه.
+    <div class="student-info">
+        <div>الطالب: <span id="studentName">—</span></div>
+        <div>الفصل: <span id="studentClass">—</span></div>
     </div>
-    <div style="margin-top:10px;color:#555;font-weight:900">
-      اقرأ النص جيدًا ثم أجب عن الأسئلة التالية:
+
+    <div class="skill-badge">
+        المهارات المستهدفة:
+        <span class="chip">فهم النص</span>
+        <span class="chip">استنتاج</span>
+        <span class="chip">تفاصيل</span>
+        <span class="chip">مفردات</span>
+        <span class="chip">فكرة رئيسة</span>
     </div>
-  </section>
 
-  <section class="card q" data-ans="1">
-    <strong>1) ما الصفة التي اشتهر بها خالد؟</strong>
-    <div class="opts">
-      <label class="opt"><input type="radio" name="q1">الكسل</label>
-      <label class="opt"><input type="radio" name="q1">حب الاستطلاع</label>
-      <label class="opt"><input type="radio" name="q1">الخجل</label>
-      <label class="opt"><input type="radio" name="q1">التسرع</label>
+    <div class="reading-box">
+        <h3>النص القرائي:</h3>
+        <p>
+            في إحدى القرى الصغيرة، كان هناك طفل يُدعى خالد، اشتهر بين زملائه بحب الاستطلاع
+            وكثرة التساؤل. لم يكن يمر يوم دون أن يسأل عن سبب ظاهرة ما أو كيفية حدوث أمرٍ معين.
+            كان خالد يعتقد أن السؤال هو الطريق الأقصر للوصول إلى المعرفة، ولذلك كان يقضي
+            وقتًا طويلًا في مكتبة المدرسة، يقرأ الكتب العلمية والقصص التاريخية.
+        </p>
+        <p>
+            ومع مرور الوقت، لاحظ معلموه تطورًا ملحوظًا في تفكيره وقدرته على التحليل والاستنتاج.
+            لم يعد يكتفي بالحفظ فقط، بل أصبح يربط المعلومات ببعضها ويستنتج النتائج بنفسه.
+            وفي أحد الأيام، طُلب من الطلاب إعداد مشروع بسيط عن البيئة، فاختار خالد موضوع
+            «المحافظة على المياه»، وقدّم عرضًا مميزًا نال إعجاب الجميع.
+        </p>
+        <p>
+            أدرك خالد حينها أن حب المعرفة والاجتهاد في البحث هما السبيل الحقيقي للتميز،
+            وأن القراءة والتفكير الناقد يساعدان الإنسان على فهم العالم من حوله واتخاذ
+            قرارات صحيحة تخدمه وتخدم مجتمعه.
+        </p>
     </div>
-  </section>
 
-  <section class="card q" data-ans="2">
-    <strong>2) ماذا كان يفعل خالد في مكتبة المدرسة؟</strong>
-    <div class="opts">
-      <label class="opt"><input type="radio" name="q2">يلعب مع أصدقائه</label>
-      <label class="opt"><input type="radio" name="q2">ينام</label>
-      <label class="opt"><input type="radio" name="q2">يقرأ الكتب</label>
-      <label class="opt"><input type="radio" name="q2">يشاهد التلفاز</label>
+    <p class="questions-title">أولًا: اختر الإجابة الصحيحة لكل سؤال:</p>
+
+    <div id="questions">
+
+        <!-- س1 -->
+        <div class="question">
+            <h4>1️⃣ ما الصفة التي اشتهر بها خالد؟</h4>
+            <div class="options">
+                <label><input type="radio" name="q1" value="a"> الكسل.</label>
+                <label><input type="radio" name="q1" value="b" data-correct="true"> حبُّ الاستطلاع وكثرةُ التساؤل.</label>
+                <label><input type="radio" name="q1" value="c"> الخجل.</label>
+                <label><input type="radio" name="q1" value="d"> التسرع.</label>
+            </div>
+        </div>
+
+        <!-- س2 -->
+        <div class="question">
+            <h4>2️⃣ ماذا كان يفعل خالد في مكتبة المدرسة في الغالب؟</h4>
+            <div class="options">
+                <label><input type="radio" name="q2" value="a"> يلعب مع أصدقائه.</label>
+                <label><input type="radio" name="q2" value="b"> ينام وقتًا طويلًا.</label>
+                <label><input type="radio" name="q2" value="c" data-correct="true"> يقرأ الكتب العلمية والقصص التاريخية.</label>
+                <label><input type="radio" name="q2" value="d"> يشاهد التلفاز.</label>
+            </div>
+        </div>
+
+        <!-- س3 -->
+        <div class="question">
+            <h4>3️⃣ ماذا لاحظ المعلمون على خالد مع مرور الوقت؟</h4>
+            <div class="options">
+                <label><input type="radio" name="q3" value="a"> ضعف مستواه الدراسي.</label>
+                <label><input type="radio" name="q3" value="b" data-correct="true"> تطور تفكيره وقدرته على التحليل والاستنتاج.</label>
+                <label><input type="radio" name="q3" value="c"> كثرة غيابه عن المدرسة.</label>
+                <label><input type="radio" name="q3" value="d"> قلة اهتمامه بالدراسة.</label>
+            </div>
+        </div>
+
+        <!-- س4 -->
+        <div class="question">
+            <h4>4️⃣ ما الموضوع الذي اختاره خالد لمشروعه عن البيئة؟</h4>
+            <div class="options">
+                <label><input type="radio" name="q4" value="a" data-correct="true"> المحافظة على المياه.</label>
+                <label><input type="radio" name="q4" value="b"> الرياضة وأهميتها.</label>
+                <label><input type="radio" name="q4" value="c"> التقنية الحديثة.</label>
+                <label><input type="radio" name="q4" value="d"> السفر والسياحة.</label>
+            </div>
+        </div>
+
+        <!-- س5 -->
+        <div class="question">
+            <h4>5️⃣ ماذا نستنتج من نهاية النص؟</h4>
+            <div class="options">
+                <label><input type="radio" name="q5" value="a"> النجاح يأتي بالحظ فقط.</label>
+                <label><input type="radio" name="q5" value="b"> الأسئلة الكثيرة غير مفيدة.</label>
+                <label><input type="radio" name="q5" value="c"> القراءة مضيعة للوقت.</label>
+                <label><input type="radio" name="q5" value="d" data-correct="true"> الاجتهاد وحب المعرفة طريقٌ حقيقيٌّ للتميز.</label>
+            </div>
+        </div>
+
     </div>
-  </section>
 
-  <section class="card q" data-ans="1">
-    <strong>3) ماذا لاحظ المعلمون على خالد مع مرور الوقت؟</strong>
-    <div class="opts">
-      <label class="opt"><input type="radio" name="q3">ضعف مستواه</label>
-      <label class="opt"><input type="radio" name="q3">تطور تفكيره وقدرته على التحليل</label>
-      <label class="opt"><input type="radio" name="q3">كثرة غيابه</label>
-      <label class="opt"><input type="radio" name="q3">قلة اهتمامه بالدراسة</label>
+    <div class="buttons">
+        <button class="btn btn-primary" type="button" onclick="gradeExam()">تصحيح الاختبار</button>
+        <button class="btn btn-secondary" type="button" onclick="sendScore()" id="sendBtn" disabled>إرسال النتيجة للمعلم</button>
     </div>
-  </section>
 
-  <section class="card q" data-ans="0">
-    <strong>4) ما الموضوع الذي اختاره خالد لمشروعه؟</strong>
-    <div class="opts">
-      <label class="opt"><input type="radio" name="q4">المحافظة على المياه</label>
-      <label class="opt"><input type="radio" name="q4">الرياضة</label>
-      <label class="opt"><input type="radio" name="q4">التقنية</label>
-      <label class="opt"><input type="radio" name="q4">السفر</label>
+    <div class="result-box" id="resultBox">
+        نتيجة الطالب: <span id="resultText"></span>
     </div>
-  </section>
 
-  <section class="card q" data-ans="3">
-    <strong>5) ماذا نستنتج من نهاية النص؟</strong>
-    <div class="opts">
-      <label class="opt"><input type="radio" name="q5">النجاح يأتي بالحظ</label>
-      <label class="opt"><input type="radio" name="q5">الأسئلة غير مهمة</label>
-      <label class="opt"><input type="radio" name="q5">القراءة مضيعة للوقت</label>
-      <label class="opt"><input type="radio" name="q5">الاجتهاد وحب المعرفة طريق التميز</label>
-    </div>
-  </section>
-
-  <a class="btn" href="#" onclick="check()">إرسال الإجابات</a>
-  <div class="result" id="res"></div>
-
-</main>
+    <footer>
+        مدرسة الإمام الشوكاني الابتدائية بالمذنب<br />
+        <strong>برمجة وتنفيذ: الأستاذ مقرن المطيري</strong> – ©2026
+    </footer>
+</div>
 
 <script>
-function check(){
-  let score=0;
-  document.querySelectorAll(".q").forEach(q=>{
-    const ans=q.dataset.ans;
-    const radios=q.querySelectorAll("input");
-    radios.forEach((r,i)=>{ if(r.checked && i==ans) score++; });
-  });
-  const r=document.getElementById("res");
-  r.style.display="block";
-  r.textContent="نتيجتك: "+score+" من 5";
+/* ------------------ عرض اسم الطالب والفصل من المنصة ------------------ */
+(function loadStudentInfo(){
+    let name = "";
+    let cls  = "";
+
+    try {
+        const saved = JSON.parse(localStorage.getItem("studentData") || "null");
+        if (saved) {
+            name = saved.name || "";
+            cls  = saved.classroom || "";
+        }
+    } catch(e){}
+
+    if (!name) { name = localStorage.getItem("studentName") || ""; }
+    if (!cls)  { cls  = localStorage.getItem("studentClass") || ""; }
+
+    const nameEl  = document.getElementById("studentName");
+    const classEl = document.getElementById("studentClass");
+
+    if (nameEl)  nameEl.textContent  = name || "—";
+    if (classEl) classEl.textContent = cls  || "—";
+})();
+
+/* ------------------ تصحيح الاختبار ------------------ */
+let lastScore = null;  // درجة الطالب الأخيرة من 100
+
+function gradeExam() {
+    const questions = document.querySelectorAll(".question");
+    let correct = 0;
+    let total   = questions.length;
+
+    questions.forEach(q => {
+        const selected = q.querySelector("input[type='radio']:checked");
+        const labels = q.querySelectorAll("label");
+        labels.forEach(l => { l.style.fontWeight = "normal"; });
+
+        if (selected) {
+            const label = selected.parentElement;
+            label.style.fontWeight = "bold";
+            if (selected.dataset.correct === "true") {
+                correct++;
+            }
+        }
+    });
+
+    const scorePercent = Math.round((correct / total) * 100);
+    lastScore = scorePercent;
+
+    const resultBox  = document.getElementById("resultBox");
+    const resultText = document.getElementById("resultText");
+    resultText.textContent = scorePercent + " من 100 (" + correct + " / " + total + " إجابات صحيحة)";
+    resultBox.style.display = "block";
+
+    const btn = document.getElementById("sendBtn");
+    if (btn.dataset.sent !== "true") {
+        btn.disabled = false;
+    }
+}
+
+/* ------------------ ربط Google Sheets عبر Apps Script ------------------ */
+
+// رابط تطبيق الويب في Google Apps Script (نفس رابط اختبار 1 و 2)
+const WEB_APP_URL =
+  "https://script.google.com/macros/s/AKfycbyHVg4Ozz5mD24xw6M7BKh_lTMObtfstWSFIfn8vRLZDQRn2pLp64zKhqRNjsG3OEth/exec";
+
+// رقم الاختبار لهذا المستودع
+const examNumber = 3;
+
+function sendScore() {
+    if (lastScore === null) {
+        alert("رجاءً صحح الاختبار أولًا قبل إرسال النتيجة.");
+        return;
+    }
+
+    const nameEl  = document.getElementById("studentName");
+    const classEl = document.getElementById("studentClass");
+    let name = nameEl  ? nameEl.textContent.trim()  : "";
+    let cls  = classEl ? classEl.textContent.trim() : "";
+
+    if (!name || name === "—" || !cls || cls === "—") {
+        alert("⚠️ يرجى العودة للمنصة أولًا وتعبئة اسم الطالب والفصل ثم دخول الاختبار من المنصة.");
+        return;
+    }
+
+    const btn = document.getElementById("sendBtn");
+
+    if (btn.dataset.sent === "true") {
+        alert("✅ تم إرسال النتيجة مسبقًا، ولا حاجة للإرسال مرة أخرى.");
+        return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = "جاري إرسال النتيجة...";
+
+    const formData = new FormData();
+    formData.append("name", name);
+    formData.append("classroom", cls);
+    formData.append("exam", String(examNumber));
+    formData.append("score", String(lastScore));
+
+    fetch(WEB_APP_URL, {
+        method: "POST",
+        body: formData,
+        mode: "no-cors"
+    }).catch(() => {
+        alert("❌ حدث خطأ أثناء إرسال النتيجة، حاول مرة أخرى.");
+        btn.textContent = "إرسال النتيجة للمعلم";
+        btn.disabled = false;
+        return;
+    });
+
+    setTimeout(() => {
+        alert("✅ تم إرسال النتيجة للمعلم وتسجيلها في الجدول.");
+        btn.textContent = "تم إرسال النتيجة ✅";
+        btn.dataset.sent = "true";
+        btn.disabled = true;
+    }, 500);
 }
 </script>
-
 </body>
 </html>
